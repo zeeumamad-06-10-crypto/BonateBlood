@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "929072824442",
+    "project_id": "scocial-midia-app",
+    "storage_bucket": "scocial-midia-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:929072824442:android:d6e5c917b6cc086b0bbbc3",
+        "android_client_info": {
+          "package_name": "com.example.scocialmidiaapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzhSP75j4S8wP2XcGnb8koAPiLJ452KbY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

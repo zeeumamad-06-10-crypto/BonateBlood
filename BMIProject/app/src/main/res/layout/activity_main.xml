@@ -170,5 +170,11 @@
         android:layout_height="wrap_content"
         android:text="Remove Data"
         />
+    <Button
+        android:id="@+id/GoHome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=" Go Home"
+        />
 
 </LinearLayout>

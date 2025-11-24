@@ -1,6 +1,7 @@
 package com.example.bmiproject
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Toast
@@ -15,7 +16,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -23,6 +23,7 @@ class MainActivity : AppCompatActivity() {
         sharedPref = getSharedPreferences("MyBMIData", MODE_PRIVATE)
         loadSavedData() // Load saved height/weight
 
+        // Calculate BMI and show result
         binding.calculateBtn.setOnClickListener {
             val heightStr = binding.heightEt.text.toString()
             val weightStr = binding.weightEt.text.toString()
@@ -47,12 +48,41 @@ class MainActivity : AppCompatActivity() {
             binding.resultTxt.text = "Your BMI is %.2f".format(bmi)
         }
 
-        // Clear BMI result and saved data when result TextView is clicked
+        // Go to ResultActivity and send only BMI value
+        binding.GoHome.setOnClickListener {
+            val heightStr = binding.heightEt.text.toString()
+            val weightStr = binding.weightEt.text.toString()
+
+            if (heightStr.isEmpty() || weightStr.isEmpty()) {
+                Toast.makeText(this, "Please enter both height and weight", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val height = heightStr.toDoubleOrNull()
+            val weight = weightStr.toDoubleOrNull()
+
+            if (height == null || weight == null || height <= 0 || weight <= 0) {
+                Toast.makeText(this, "Enter valid positive numbers", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val bmi = calculateBMI(height, weight)
+
+            // ✅ Send only BMI value to ResultActivity
+            val intent = Intent(this, ResultActivity::class.java)
+            intent.putExtra("bmi_value", bmi) /////////////
+            startActivity(intent)
+        }
+
+        // Clear saved data and BMI result
         binding.removedata.setOnClickListener {
 
             loadClearData()
-            Toast.makeText(this, "Enter valid positive numbers", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Data cleared", Toast.LENGTH_SHORT).show()
         }
+
+
+
     }
 
     private fun calculateBMI(heightCm: Double, weightKg: Double): Double {
@@ -88,13 +118,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadClearData() {
-        // Clear BMI result
         binding.resultTxt.text = "0"
-
-        // Clear saved data from SharedPreferences
         sharedPref.edit().clear().apply()
-
-        // Optional: Clear EditTexts
         binding.heightEt.setText("")
         binding.weightEt.setText("")
     }

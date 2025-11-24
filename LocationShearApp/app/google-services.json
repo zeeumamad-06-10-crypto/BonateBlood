@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "60304703991",
+    "project_id": "superapp-3f24e",
+    "storage_bucket": "superapp-3f24e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:60304703991:android:2194b34341dc79dfd3eef2",
+        "android_client_info": {
+          "package_name": "com.example.locationshearapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAel8tef51FQviXMCcarhjBGJ_eKlt_whA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:60304703991:android:d56bff4134747984d3eef2",
+        "android_client_info": {
+          "package_name": "com.example.superapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAel8tef51FQviXMCcarhjBGJ_eKlt_whA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
